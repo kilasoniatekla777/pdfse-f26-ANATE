@@ -1,0 +1,28 @@
+# Experiment 1
+
+Written before the first day, then frozen. The commit that adds this file is the freeze: after it, only the run log and the result sections change.
+
+**The drop this is about:** between "named" and "link sent": 4 to 1 confirmed, and 0 bookings from any of the 4 (readout, section 3).
+
+**Baseline, measured before any change:** field week 24 to 30 Nov: 4 people named, link sent as a WhatsApp message, 0 fitting bookings from them. Read from `ieri.appointments` (query in the readout, section 1). The only outside booking we have (Customer-11, 23 Nov) happened with a teammate next to her.
+
+## The bet
+
+| Part | Ours |
+|---|---|
+| Hypothesis | People don't book because a bare link in a message is easy to ignore; with a teammate on a call or next to them for the first open, they book. |
+| Change | For 7 days, each of our 4 next people (readout, section 8) gets the link on a call or in person. The teammate stays on the line while they open it and tries nothing for them. The link ends in `?src=call` or `?src=inperson`. By hand, no code. |
+| Metric | Of the 4 people, how many have a booking with `finishes_before_deadline` true within 3 days of the call. Read from `ieri.appointments` (rows whose phone is not one of ours) and checked against `customer_books_fitting_appointment` in PostHog with the internal filter on. |
+| Success threshold | 3 or more of 4 book a fitting slot. |
+| Failure threshold | 1 or fewer of 4 book a fitting slot. |
+| Decision rule | Success: hand-over on a call becomes how we reach every new person, and we write it as a step in Sprint 3. Failure: delivery is not the problem; we look at the leave-by screen (S3b) and ask each person what stopped them, logged as interviews. Fewer than 4 people reached in the 7 days: run 7 more days and claim nothing. |
+
+**Who runs it:** TK (Customer-11), AK (Customer-12 and her coworker), GT (Customer-07) · **Starts:** Sat 12 Dec · **Ends:** Fri 18 Dec
+
+**What we will not change while it runs:** the salon page, the services, the booking flow. The only deploy allowed is Anano's deadline fix ([1b7d335](https://github.com/kilasoniatekla777/pdfse-f26-ANATE/commit/1b7d335)), and it goes live before day 1, so all 4 people see the same screen.
+
+## Run log
+
+One line each day it runs: what happened, any case that did not follow the plan.
+
+## Result (filled in when it ends, not before)
