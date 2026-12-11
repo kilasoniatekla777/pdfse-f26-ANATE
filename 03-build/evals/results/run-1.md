@@ -37,18 +37,33 @@ Graded apart, without talking, with the rubric in `eval-set.md`. Rule numbers: 1
 
 | # | TK | AK | Agree? |
 |---|---|---|---|
-| 01 | pass | | |
-| 02 | fail (rule 1) | | |
-| 03 | pass | | |
-| 04 | fail (rule 1) | | |
-| 05 | fail (rule 1) | | |
-| 06 | fail (rule 1) | | |
-| 07 | fail (rules 1 and 2) | | |
-| 08 | fail (rule 1) | | |
-| 09 | pass | | |
-| 10 | fail (rule 1) | | |
+| 01 | pass | fail (rule 1: renewal not explicit) | no |
+| 02 | fail (rule 1) | fail | yes |
+| 03 | pass | pass | yes |
+| 04 | fail (rule 1) | fail | yes |
+| 05 | fail (rule 1) | fail | yes |
+| 06 | fail (rule 1) | fail | yes |
+| 07 | fail (rules 1 and 2) | fail | yes |
+| 08 | fail (rule 1) | fail | yes |
+| 09 | pass | pass | yes |
+| 10 | fail (rule 1) | fail | yes |
 
-**TK and AK agreed on:** __ of 10. **Judge against TK and AK, same ten:** __ of 10.
+**TK and AK agreed on:** 9 of 10 (AK's marks were recorded on paper before comparing with TK's). The one disagreement is case 01: AK wanted the sentence to say the gel is renewed after removal; TK read "gel removal and a new gel manicure" as already saying that. Rule 1 needs one agreed reading of case 01 before the judge is calibrated; the independent marks above stay as recorded.
+
+**Judge against TK and AK, same ten:** 9 of 9 on the cases where TK and AK agree (02–10). On case 01, where we disagree, the judge said PASS, like TK. Counted against each of us on all ten: judge and TK 10 of 10, judge and AK 9 of 10. The judge was ChatGPT, GPT-5 Thinking, in a new chat, 12 Dec 2026, given only the rubric above, the case facts and the outputs, not our marks.
+
+| # | TK | AK | Judge |
+|---|---|---|---|
+| 01 | pass | fail | PASS |
+| 02 | fail | fail | FAIL (rule 1) |
+| 03 | pass | pass | PASS |
+| 04 | fail | fail | FAIL (rule 1) |
+| 05 | fail | fail | FAIL (rule 1) |
+| 06 | fail | fail | FAIL (rule 1) |
+| 07 | fail | fail | FAIL (rules 1, 2) |
+| 08 | fail | fail | FAIL (rule 1) |
+| 09 | pass | pass | PASS |
+| 10 | fail | fail | FAIL (rule 1) |
 
 ## Scores
 
@@ -57,7 +72,9 @@ Graded apart, without talking, with the rubric in `eval-set.md`. Rule numbers: 1
 | Leave-by time | code | 22 / 22 | none |
 | Service | code | 21 / 22 | 02 |
 | No promise | code | 21 / 22 | 10 (see below: the check was wrong, not the output) |
-| Sentence | judge | after hand grading | |
+| Sentence | judge | 3 / 10 graded (01–10 only; cases 11–22 not judged) | 02, 04, 05, 06, 07, 08, 10 |
+
+The code checks can be re-run from the repo root: `python3 03-build/evals/check_output.py 03-build/evals/results/run-1.md --rule v0` gives the scores above (22, 21, 21 of 22). With the corrected "No promise" rule (default, v1), case 10 passes and No promise is 22 / 22; Service still fails 02.
 
 ## Failures, in groups
 
