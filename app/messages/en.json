@@ -76,7 +76,8 @@
     "booked": "Booked",
     "reference": "Booking code {ref}. Pay at the salon.",
     "hours": "{h} h",
-    "youLeaveAt": "You leave at {time}"
+    "youLeaveAt": "You leave at {time}",
+    "consent": "IERI is a student project. We count visits and bookings to see if it works. Your first name and phone are kept only to hold this booking, and only the salon and our team can see them."
   },
   "admin": {
     "title": "{salon}: bookings",

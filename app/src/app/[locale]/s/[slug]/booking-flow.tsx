@@ -308,6 +308,7 @@ export function BookingFlow(props: {
         <Button variant="primary" size="lg" isFullWidth isLoading={busy} disabled={!name || !phone} onClick={book}>
           {t("book")}
         </Button>
+        <p className="type-caption text-ink-600">{t("consent")}</p>
       </section>
     );
   }
