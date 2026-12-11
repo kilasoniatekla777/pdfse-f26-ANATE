@@ -25,4 +25,6 @@ Written before the first day, then frozen. The commit that adds this file is the
 
 One line each day it runs: what happened, any case that did not follow the plan.
 
+- Fri 11 Dec (one day before the planned start): TK called Customer-11 at about 22:55 and sent the link with `?src=call`. She went through the screens without help and quickly, and said nothing was unclear. She could not book: at 22:55 there was no time left today (salon closes 23:30, 30 minutes' notice), and the app only books today. Her words, as noted by TK: "there is no time for today, I will do it another time." No booking. Does not count as a fail of the hand-over: she opened it and got to the times; the blocker was the "today only" limit.
+
 ## Result (filled in when it ends, not before)
