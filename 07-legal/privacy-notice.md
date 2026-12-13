@@ -6,17 +6,25 @@ Written with the `ieri.users` and `ieri.appointments` tables and `03-build/analy
 
 | What we hold | Why | Where it lives | Who can see it | How long |
 |---|---|---|---|---|
-| `users.name` (first name) | So the salon knows whose booking it is | Our database (Supabase, Seoul region) | The salon, on its private bookings page; TK, as the database owner | Until the end of the course (January 2027), or earlier on request |
-| `users.phone` | So the salon can reach her about the booking; also how we recognise a returning customer | Our database | The salon's private page; TK | Same |
+| `users.name` (first name) | Identify the customer on the salon’s schedule | Our database (Supabase, Seoul region) | TK and anyone with the private salon link for today’s active bookings | Until the end of the course (January 2027), or earlier on request |
+| `users.phone` | Contact the customer and recognise repeat bookings | Our database | TK and anyone with the private salon link for today’s active bookings | Same as the user record |
 | `users.locale`, `users.role`, `users.status` | The page language and account type, set automatically | Our database | TK | Same as the `users` row |
 | `users.email`, `users.phoneVerifiedAt`, `appointments.customerNote`, `appointments.providerNote` | Not used: these columns come from the IERI schema and stay empty | Our database | Nobody; they are empty | Removed if they are ever filled |
-| `appointments`: service, price, start, end, `customerDeadlineAt`, `status`, `reference`, `source`, the deposit settings copied from the service, and cancellation time and reason if the booking is cancelled | To hold the slot, show the salon the booking, and check that it ends before she has to leave | Our database | The salon's private page (service, start, finish, leave-by time); TK | Same |
-| `customer_id` on every event (an id our app makes up) | To count visits and bookings per person without knowing who she is | PostHog (EU) | Our team (TK, AK, GT) | PostHog's default retention for our plan |
-| `salon_id`, `booking_id`, `deadline_time`, `service_id`, `duration_min`, `includes_removal`, `finishes_before_deadline`, `minutes_spare`, `slots_shown`, `slots_fitting`, `source`, `slot_start`, `ms_since_booking`, `days_since_last_booking`, and `is_team` (set only on our own phones) | To see where people stop and whether bookings fit their plan | PostHog (EU) | Our team | Same |
+| `users.id`, `users.createdAt`, `users.updatedAt` | Link a customer to their bookings and record when the account was created or changed | Our database | TK | Same as the user record |
+| `appointments.id`, `customerId`, `providerId`, `specialistId`, `serviceId` | Connect the booking to the customer, salon, specialist and service | Our database | TK | Until January 2027 or earlier on request |
+| `appointments.reference`, `serviceNameSnapshot`, `startsAt`, `endsAt`, `customerDeadlineAt` | Identify the booking and show the service, appointment times and leave-by deadline | Our database | TK and anyone with the salon’s private link for today’s active bookings. The customer sees their own confirmation. | Same as the booking |
+| `appointments.durationSnapshotMinutes`, `blockStartsAt`, `blockEndsAt` | Reserve the time needed for the service and prevent overlaps | Our database | TK | Same as the booking |
+| `appointments.priceSnapshot`, `depositModeSnapshot`, `depositAmountSnapshot` | Preserve the price and deposit settings at booking time | Our database | TK | Same as the booking |
+| `appointments.status`, `source`, `createdAt`, `updatedAt`, `cancelledAt`, `cancellationReason` | Record the booking channel, changes and any cancellation | Our database | TK | Same as the booking |
+| `customer_id` on customer events | Connect visits to bookings. The browser uses its current PostHog identifier while browsing. After a successful booking it identifies the customer with `users.id` and sends that ID on booking and repeat events. | PostHog (EU) | Our team (TK, AK, GT) | PostHog’s default retention for our plan |
+| `salon_id`, `service_id`, `source`, `includes_removal`, `duration_min`, `deadline_time`, `slots_shown`, `slots_fitting` | Understand how customers find a salon and which times fit | PostHog (EU) | Our team | Same as other analytics |
+| `booking_id`, `service_id`, `duration_min`, `finishes_before_deadline`, `minutes_spare`, `days_since_last_booking` | Measure fitting appointments and repeat visits | PostHog (EU) | Our team | Same as other analytics |
+| Server event `system_blocks_slot` with `salon_id`, `booking_id`, `slot_start`, `duration_min`, `ms_since_booking` | Measure how quickly a slot is reserved. The server identifies the salon by provider ID and omits the customer ID. | PostHog (EU) | Our team | Same as other analytics |
+| `is_team` on browsers marked for testing | Exclude team activity from customer reports | PostHog (EU) | Our team | Same as other analytics |
 | Page views and taps (PostHog's automatic capture: the page address, button text, rough location from the IP address, browser type) | To see which screen people stop on | PostHog (EU) | Our team | Same |
 | Request logs (address requested, time, IP address) | Hosting needs them to run and debug the site | Vercel | TK, as the Vercel account owner | Vercel's default log retention |
 
-No name, phone number or message text is ever sent to PostHog.
+The custom events in our [event schema](../03-build/analytics/event-schema.md) omit names, phone numbers and message text. Customer and booking IDs can be matched to database records by someone with access to both systems.
 
 **What our AI feature sends out of our product:** nothing yet; it is not built. When it is, it will send only the customer's typed message, the salon's three services and opening hours, and the current time to the model provider. It will not send her name or phone, and we will tell her on the page before she types.
 

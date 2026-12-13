@@ -1,6 +1,6 @@
 # Event Schema
 
-Your metric is only as good as your instrumentation. Every row here becomes one `capture()` call in Week 7 and one dashboard tile. Names are copied from this file, never retyped.
+This table covers our custom booking events. Automatic page views and taps are described in the [privacy notice](../../07-legal/privacy-notice.md).
 
 **North star:** Booked complete-service appointments that finish before the customer's own deadline, per active customer per month.
 
@@ -18,14 +18,17 @@ Your metric is only as good as your instrumentation. Every row here becomes one 
 | Activation (precursor) | `customer_sets_deadline` | customer | customer_id, salon_id, deadline_time, slots_shown, slots_fitting | TK | yes |
 | Activation (system) | `system_blocks_slot` | system | salon_id, booking_id, slot_start, duration_min, ms_since_booking | GT | yes |
 | Activation (failure path) | `customer_messages_salon_before_booking` | customer | customer_id, salon_id, step (service, times, summary) | TK | no: there is no message button in Sprint 1; owner TK, Sprint 2 |
-| Retention | `customer_books_repeat_appointment` | customer | customer_id, booking_id, days_since_last_booking | AK | no: implemented locally; pending production verification |
+| Retention | `customer_books_repeat_appointment` | customer | customer_id, booking_id, days_since_last_booking | AK | Pending exact-name check. [AK’s HW2](../../members/xranano/hw2.md) reports production verification of repeat tracking. |
 
 Referral and Revenue are empty on purpose. Nothing can be referred or paid for before the real product exists.
 
 ## Rules we are following
 
 - One name per event, one spelling, lowercase with underscores.
-- `customer_id` on every event. It is an id our app makes up. No names, phone numbers or message text anywhere in analytics.
+- The browser sends its current PostHog distinct ID as `customer_id` on page open, service selection and deadline selection. After a successful booking it calls `identify` with `users.id` and uses that ID for the booking and repeat events. The custom properties omit names, phones and message text.
+- The server sends `system_blocks_slot` with the provider ID as its distinct ID. It omits `customer_id` and the browser’s `is_team` flag. Match `booking_id` to the database to exclude team timings.
+- Opening a link with `?team=1` sets `is_team=true` on browser events until cleared with `?team=0` or browser storage is cleared. Unmarked team browsers can still appear in the public funnel.
+- The page maps unrecognised sources, including `call` and `inperson`, to `other`. Record the handover channel separately in the [experiment log](../experiments/experiment-1.md).
 - The north star event is fired by the customer, because the customer receives the value and is who our problem statement is about.
 - `customer_books_repeat_appointment` fires only after a successful new booking when the same customer ID has an earlier appointment in `PENDING`, `AWAITING_DEPOSIT`, `CONFIRMED`, `CHECKED_IN`, or `COMPLETED` status. These statuses hold a slot or record a completed visit. `CANCELLED_BY_CUSTOMER`, `CANCELLED_BY_PROVIDER`, and `NO_SHOW` do not qualify. The prior appointment may be at any salon; `days_since_last_booking` is the number of whole 24-hour periods between the two bookings' `createdAt` timestamps (0 for a same-day repeat).
 - `customer_messages_salon_before_booking` stays in the schema because it is our riskiest assumption failing: if customers still need to ask the salon how long it takes, this number goes up while the north star stays flat.
@@ -56,7 +59,7 @@ Before we believe the dashboard, we count the north star event a second way.
 
 **Silent failure we predicted in Lab 5:** "`finishes_before_deadline` is calculated in the browser. A missing or wrong deadline, or a time-zone mix-up, marks bookings as fitting when they don't." · **Did it happen?** Partly. `finishes_before_deadline` is computed on the server, and times are correct in Tbilisi time (a 15:00 removal + gel finishes 16:15, marked fitting for a 16:30 deadline). But a wrong deadline did happen, the other way round: the phone saved the wrong leave-by time, so bookings were counted as not fitting. 3 of the 4 bookings on 23 Nov have `finishes_before_deadline` false.
 
-**Internal filter set in PostHog:** event property `is_team` is not set (a teammate opens the link once with `?team=1`; every later event from that browser carries `is_team = true`), and `$host` does not contain `localhost` · **our test record is:** the salon `test-salon` and the phone numbers starting `55500000`.
+**Lab 7 browser filter:** exclude events with `is_team` set and hosts containing `localhost`. The test salon is `test-salon` and test phone numbers start with `55500000`.
 
-**Checked by:** TK · **events still not Live, with owner and by when:** `customer_messages_salon_before_booking`, TK, by Fri 27 Nov; `customer_books_repeat_appointment`, AK, by Sat 28 Nov.
+**At the Lab 7 check**, TK recorded two outstanding events, customer messages (TK) and repeat bookings (AK). See the table above for current status.
 

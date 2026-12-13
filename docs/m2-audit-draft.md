@@ -1,6 +1,6 @@
 # IERI · Milestone 2 review · 13 December 2026
 
-Reviewed [Lab 9’s 10-point rubric](https://github.com/ZA-KIU-Classroom/PDFSE-F26/blob/main/Lab-9/MILESTONE-2-RUBRIC.md) against `7bc9957` and the local documentation edits. This is a working review. The decision is still a proposal.
+Reviewed [Lab 9’s 10-point rubric](https://github.com/ZA-KIU-Classroom/PDFSE-F26/blob/main/Lab-9/MILESTONE-2-RUBRIC.md) against `af1bff0` and the 13 December documentation updates.
 
 | Row | Assessment | Evidence and remaining work |
 |---|---|---|
@@ -9,14 +9,14 @@ Reviewed [Lab 9’s 10-point rubric](https://github.com/ZA-KIU-Classroom/PDFSE-F
 | 3 · Event schema (1) | Private check needed | Four of the five [Live names](../03-build/analytics/event-schema.md) appear in the funnel. Lab 7 recorded the booking event. The [server](../app/src/app/api/bookings/route.ts) emits `system_blocks_slot` if PostHog is configured. Check all five names in production Activity, especially this server event. [AK’s HW2](../members/xranano/hw2.md) reports repeat tracking verified while the schema still marks it pending. Confirm the exact name before updating that row. |
 | 4 · Evaluations (2) | Supported | [22 cases](../03-build/evals/eval-set.md) with inputs, facts and expected behavior. [Run 1](../03-build/evals/results/run-1.md) records all outputs, human agreement of 9/10 and judge agreement of 9/9 on the agreed cases. Case 14 explains the failure and prompt change. [Run 2](../03-build/evals/results/run-2.md) fixes it. |
 | 5 · SLO (1) | Supported | The [sheet](../03-build/reliability/slo-sheet.md) connects the customer’s wait to server timing and targets 95% within 3 seconds over 28 days. The external sample count still needs a PostHog check. |
-| 6 · Privacy (1) | Coverage gaps | The [notice](../07-legal/privacy-notice.md) answers all six questions. The live page includes the [consent text](../07-legal/evidence/2026-12-12-consent-line-live.png). See the column and identifier checks below before counting this point as secure. |
-| 7 · Decision (1) | Draft | The last line of [DECISIONS.md](../DECISIONS.md) proposes persevering and links all three sources. The team should accept or revise it and remove the draft label only once agreed. |
+| 6 · Privacy (1) | Supported by code review | The [notice](../07-legal/privacy-notice.md) covers the user and appointment fields, custom event properties and six review questions. The [consent line](../07-legal/evidence/2026-12-12-consent-line-live.png) was seen on mobile. |
+| 7 · Decision (1) | Recorded | AK approved [persevering](../DECISIONS.md) on 13 December. The entry links the readout, experiment and Run 1. The experiment result remains open. |
 | 8 · Quality (2) | Strong case for 2 via evaluations | The four documents describe IERI. The eval set tests refusals and missing information. Run 1 records both agreement figures and describes failure groups in sentences. The rubric allows either the eval or SLO route. Case 02 remains open. |
 
 ## Checks before submission
 
 - **Booking counts.** The [gate](../03-build/analytics/event-schema.md#gate-reconcile-lab-7) ends at 18:15 Tbilisi on 23 November, when the [field-week window](../03-build/analytics/break-readout.md) begins. These cover 4 + 9 = 13 November bookings. The 12 December test brings the documented minimum to 14. The previous SLO already said 14 on 11 December, before that test. Query the database before claiming an exact lifetime total. No booking count establishes how many timing events reached PostHog.
-- **Privacy.** Compare the [Prisma models](../app/prisma/schema.prisma) with the notice. Explicitly cover user and appointment IDs, their customer, provider, specialist and service links, creation and update times, duration and blocked interval. The [browser](../app/src/app/%5Blocale%5D/s/%5Bslug%5D/booking-flow.tsx) uses a PostHog ID before identification and the database customer ID on successful booking. The server uses the provider ID and omits `customer_id`. Correct “every event” in both the notice and schema.
+- **Privacy verification.** The notice now distinguishes browser and server identifiers. Verify automatic capture on the salon page in private PostHog before making broader claims about what analytics receives.
 - **Dates.** Case 13 and the Run 1 failure note call the 11 December conversation field week. It was a follow-up after field week and before Experiment 1. Keep it separate from the November totals.
 - **Experiment.** The [log](../03-build/experiments/experiment-1.md) ends on 11 December. Record what actually happened from 12 December onward. The [page](../app/src/app/%5Blocale%5D/s/%5Bslug%5D/page.tsx) maps both `src=call` and `src=inperson` to `other`. Record the channel manually. Keep the frozen plan unchanged. One external fit can satisfy row 2. The experiment requires 3 of 4 for success.
 - **Submission.** Have two teammates read the rows together. After review, push the approved changes and tag `m2-quality`, then complete the Teams form. Both are required. The remote tag is absent and the Teams deadline and form status are unverified.
