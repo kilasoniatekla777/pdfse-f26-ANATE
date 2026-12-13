@@ -1,21 +1,34 @@
-# Milestone 2 audit · IERI · working status
+# IERI · Milestone 2 review · 13 December 2026
 
-Checked against [Lab-9/MILESTONE-2-RUBRIC.md](https://github.com/ZA-KIU-Classroom/PDFSE-F26/blob/main/Lab-9/MILESTONE-2-RUBRIC.md) on Sat 12 Dec 2026, with local `main` matching `origin/main` at `6d0c724`. This is a working file and is not graded. Before tagging, one teammate reads each row aloud and another says "present" or "absent".
+Reviewed [Lab 9’s 10-point rubric](https://github.com/ZA-KIU-Classroom/PDFSE-F26/blob/main/Lab-9/MILESTONE-2-RUBRIC.md) against `7bc9957` and the local documentation edits. This is a working review. The decision is still a proposal.
 
-Evidence labels: **team test** means one of our own phones. **Assisted** means a teammate was with the person or on a call. **External** means someone outside the team booked without help. Anything that needs a real tester, a phone on mobile data, private PostHog access or a team decision stays **pending** until someone records it.
+| Row | Assessment | Evidence and remaining work |
+|---|---|---|
+| 1 · Live product (1) | Supported | The [README](../README.md) production link responded on 13 December. AK completed the [mobile-data walk](../07-legal/evidence/2026-12-12-phone-walk-summary.png) on 12 December, booking IE-8C025A. This was a team test. |
+| 2 · Dashboard (1) | Missing external booking | The [public dashboard](https://eu.posthog.com/shared/Gu8qn9_XVW-FpjLrmJnUEudpndTazQ) opened without login. At 10:07 Tbilisi time on 13 December all three tiles filtered test accounts. One person opened the page, selected a service and set a deadline. Zero booked. Verify a non-team booking with `finishes_before_deadline = true` on the filtered trend and match it to the database. |
+| 3 · Event schema (1) | Private check needed | Four of the five [Live names](../03-build/analytics/event-schema.md) appear in the funnel. Lab 7 recorded the booking event. The [server](../app/src/app/api/bookings/route.ts) emits `system_blocks_slot` if PostHog is configured. Check all five names in production Activity, especially this server event. [AK’s HW2](../members/xranano/hw2.md) reports repeat tracking verified while the schema still marks it pending. Confirm the exact name before updating that row. |
+| 4 · Evaluations (2) | Supported | [22 cases](../03-build/evals/eval-set.md) with inputs, facts and expected behavior. [Run 1](../03-build/evals/results/run-1.md) records all outputs, human agreement of 9/10 and judge agreement of 9/9 on the agreed cases. Case 14 explains the failure and prompt change. [Run 2](../03-build/evals/results/run-2.md) fixes it. |
+| 5 · SLO (1) | Supported | The [sheet](../03-build/reliability/slo-sheet.md) connects the customer’s wait to server timing and targets 95% within 3 seconds over 28 days. The external sample count still needs a PostHog check. |
+| 6 · Privacy (1) | Coverage gaps | The [notice](../07-legal/privacy-notice.md) answers all six questions. The live page includes the [consent text](../07-legal/evidence/2026-12-12-consent-line-live.png). See the column and identifier checks below before counting this point as secure. |
+| 7 · Decision (1) | Draft | The last line of [DECISIONS.md](../DECISIONS.md) proposes persevering and links all three sources. The team should accept or revise it and remove the draft label only once agreed. |
+| 8 · Quality (2) | Strong case for 2 via evaluations | The four documents describe IERI. The eval set tests refusals and missing information. Run 1 records both agreement figures and describes failure groups in sentences. The rubric allows either the eval or SLO route. Case 02 remains open. |
 
-## Rubric rows
+## Checks before submission
 
-| # | Row (points) | Status 12 Dec | Evidence | Smallest action still needed · owner |
-|---|---|---|---|---|
-| 1 | Live product (1) | Present (team test) | 12 Dec 00:26: AK booked on her phone on mobile data (5G), at `ieri-anate.vercel.app/ka/s/test-salon?team=1`. Classic manicure, 11:45–12:30, leave-by 13:30 (60 minutes spare), 35 ₾, booking code **IE-8C025A**. TK confirmed the booking. Screenshot with name and phone cropped out: `07-legal/evidence/2026-12-12-phone-walk-summary.png`. This is a team test, not an external booking. | None. |
-| 2 | Dashboard (1) | **Absent today** | The public link opens without a login. Every tile has `filterTestAccounts: true`, last refreshed 11 Dec at 19:08 UTC. The funnel shows 1 person opening, selecting and setting a deadline, then 0 bookings. The north-star trend tile is empty. No external `customer_books_fitting_appointment` appears. | Someone outside the team books a fitting slot. Experiment 1 runs 12–18 Dec. Then confirm the tile shows it with the filter on. Also check that AK's phone carries `is_team` (readout §1 gap). · GT (external booking); AK walks the phone check |
-| 3 | Event schema (1) | Pending private check | Five events are marked Live: `customer_opens_salon_page`, `customer_selects_service`, `customer_sets_deadline`, `customer_books_fitting_appointment` and `system_blocks_slot`. The first four appear by exact name on the public dashboard. `system_blocks_slot` is sent from `app/src/app/api/bookings/route.ts` but is not on the dashboard. `customer_books_repeat_appointment` is marked "no", which is allowed. | In PostHog (logged in), open Activity → Events and confirm `system_blocks_slot` exists under that exact name. If HW2 verified the repeat event in production, change its Live cell to "yes" only with that evidence. · TK (PostHog owner) |
-| 4 | Eval set and results (2) | Present | `eval-set.md` has 22 cases, 3 code checks and 1 judge check. `run-1.md` has 22 outputs, a written-up failure (case 14), TK–AK agreement of 9/10, and judge agreement with humans of 9/9 on the agreed cases (judge–TK 10/10, judge–AK 9/10). `run-2.md` (prompt v1, AK, 12 Dec) fixes case 14. | None. Judge and Run 2 both used ChatGPT GPT-5 Thinking. |
-| 5 | SLO sheet (1) | Present | `slo-sheet.md` has one promise in the user's words. The indicator is `system_blocks_slot.ms_since_booking`, which is in the schema and the code. The target is 95% within 3,000 ms over 28 days, below 100%. | None for the row. For band 2, see row 8. |
-| 6 | Privacy notice and consent (1) | Present | The notice covers every property and table column the code writes (updated 12 Dec). The consent sentence is visible under the Book button on the live page, on a phone on mobile data, 12 Dec 00:26: `07-legal/evidence/2026-12-12-consent-line-live.png`. It is also in the live HTML of `/ka` and `/en`. | None. |
-| 7 | Pivot or persevere (1) | **Absent** | The last line of `DECISIONS.md` is the Wk8 AI-feature line. It does not say persevere or pivot and does not link `run-1.md`. | The team decides, then adds one line (template below). Better after Experiment 1 has a result. If written earlier, it must say what the field week showed. · team, line written by TK or AK |
-| 8 | Quality band (2) | Band 2 likely on the eval side | All four files describe IERI with real content. Eval set: has "no" and "I do not know" cases, both agreement numbers filled in, and failure groups written as sentences. SLO: says how many measurements exist today. | Fix the count mismatch: `eval-set.md` says 13 bookings and `slo-sheet.md` says 14. Case 02 is left open by team decision (12 Dec). · TK |
+- **Booking counts.** The [gate](../03-build/analytics/event-schema.md#gate-reconcile-lab-7) ends at 18:15 Tbilisi on 23 November, when the [field-week window](../03-build/analytics/break-readout.md) begins. These cover 4 + 9 = 13 November bookings. The 12 December test brings the documented minimum to 14. The previous SLO already said 14 on 11 December, before that test. Query the database before claiming an exact lifetime total. No booking count establishes how many timing events reached PostHog.
+- **Privacy.** Compare the [Prisma models](../app/prisma/schema.prisma) with the notice. Explicitly cover user and appointment IDs, their customer, provider, specialist and service links, creation and update times, duration and blocked interval. The [browser](../app/src/app/%5Blocale%5D/s/%5Bslug%5D/booking-flow.tsx) uses a PostHog ID before identification and the database customer ID on successful booking. The server uses the provider ID and omits `customer_id`. Correct “every event” in both the notice and schema.
+- **Dates.** Case 13 and the Run 1 failure note call the 11 December conversation field week. It was a follow-up after field week and before Experiment 1. Keep it separate from the November totals.
+- **Experiment.** The [log](../03-build/experiments/experiment-1.md) ends on 11 December. Record what actually happened from 12 December onward. The [page](../app/src/app/%5Blocale%5D/s/%5Bslug%5D/page.tsx) maps both `src=call` and `src=inperson` to `other`. Record the channel manually. Keep the frozen plan unchanged. One external fit can satisfy row 2. The experiment requires 3 of 4 for success.
+- **Submission.** Have two teammates read the rows together. After review, push the approved changes and tag `m2-quality`, then complete the Teams form. Both are required. The remote tag is absent and the Teams deadline and form status are unverified.
+
+## Reproducing the code checks
+
+Run from `03-build/evals`. Both commands return a failure status because the recorded outputs contain known mistakes.
+
+| Command | Leave-by | Service | No promise |
+|---|---|---|---|
+| `python3 check_output.py results/run-1.md --rule v0` | 22/22 | 21/22 (02) | 21/22 (10) |
+| `python3 check_output.py results/run-2.md --rule v1` | 22/22 | 21/22 (02) | 22/22 |
 
 ## Eval handoff
 
@@ -25,20 +38,3 @@ Evidence labels: **team test** means one of our own phones. **Assisted** means a
 - **Checker:** the "No promise" fix was described in `eval-set.md`, but no code was upstream. The local draft `check_output.py` targeted a different output schema (`status`, `date`, `service_id`, a `regular` service). On 12 Dec it was replaced by a checker that matches the published eval set (`service`, `leave_by`, `sentence`). The old draft is kept in `../pdfse-f26-ANATE-local-drafts-2026-12-12/`. Checks on 12 Dec: it reproduces the Run 1 scores with `--rule v0`. With the v1 rule, case 10 ("I cannot book an appointment or make it free.") passes, while "I can make it free", "is confirmed" and an off-list price still fail. Tekla, please review the rule.
 - **Run 2 (12 Dec, AK, prompt v1, ChatGPT GPT-5 Thinking, new chat):** `results/run-2.md`. Code checks: 22, 21 and 22 out of 22. Case 14 is fixed, case 22 is fixed, and case 02 still fails (the prompt and the case disagree).
 - **What to report in Run 2:** case 14 (the "tomorrow" request: does it now say the page books today only, with both fields empty?), case 10 (the correct refusal now passes the code check), and cases 02 and 22 (the v1 rules).
-
-## Field week and Experiment 1: evidence boundaries
-
-- **Field week, 23–30 Nov** (`break-readout.md`, state B): 9 database rows, all team tests. 0 external bookings, 0 fitting external bookings. 1 of 4 links confirmed sent. The local draft that claimed "State A, two fitting bookings" is not supported, and only the backup copy keeps it.
-- **Customer-11:** an assisted booking on 23 Nov (IE-3F9648) before the field week. The wrong deadline was saved (12:00). On 11 Dec she had an assisted call and reached the times, but there was no slot left today. She did not book.
-- **Experiment 1:** frozen plan, 12–18 Dec, threshold 3 of 4. On 12 Dec there was no result and no run-log entry for day 1. Pending until 18 Dec.
-
-## DECISIONS.md line: template for the team
-
-Write this after the team decides. It must not be a line that could have been written before field week.
-
-`Wk9 · [persevere / pivot the roadmap / pivot the product]: [one concrete next step] because [field-week result: 0 external bookings, link not delivered to 3 of 4] and [Experiment 1 result, or "Experiment 1 running 12–18 Dec, result pending"] and [Run 1: today-only failure in case 14 matches Customer-11's 11 Dec block] · evidence: [readout](03-build/analytics/break-readout.md), [Experiment 1](03-build/experiments/experiment-1.md), [run 1](03-build/evals/results/run-1.md) · owner: [initials]`
-
-## Submission
-
-- `m2-quality` tag: **not created**. On 12 Dec, `git ls-remote --tags origin` showed only `m1-discovery`. Do not push it until the team says so.
-- M2 form on Teams: **not confirmed**. The deadline and form link are in the Teams announcement.

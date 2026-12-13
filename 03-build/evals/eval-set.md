@@ -9,7 +9,7 @@ The AI feature, its authority, 22 cases with the right answer beside each, and t
 - **Output:** a filled-in draft of the two choices she makes today by hand: one service from the list (or "none of ours"), and a leave-by time (or "not said"). Plus one short sentence saying what it understood.
 - **Approved by:** the customer. The draft fills the service and leave-by screens; she sees "You leave at 15:00" and taps Show times herself. Nothing is booked without her tap.
 
-**The number from our readout that should move if it works:** `customer_books_fitting_appointment` with `finishes_before_deadline` true. Today: 0 from real people. Of our 13 bookings so far, 5 fit their deadline, all team tests; the one real booking (Customer-11) did not, because the wrong leave-by time was saved. The leave-by step is where our walks and Customer-11's booking went wrong (readout, section 4).
+**What should move:** More customers outside the team should book an appointment that fits their deadline (`customer_books_fitting_appointment` with `finishes_before_deadline` true). Our November baseline covers 13 bookings, 4 from the [Lab 7 check](../analytics/event-schema.md#gate-reconcile-lab-7) and 9 from [field week](../analytics/break-readout.md). All 5 fitting bookings were team tests. Customer-11's assisted booking saved the wrong deadline. The [12 December phone test](../reliability/slo-sheet.md) brings the documented minimum to 14 bookings, still with zero confirmed external fits.
 
 **Version zero lives at:** `03-build/evals/prompt-v0.md` (run 1) · **version one:** `03-build/evals/prompt-v1.md` (run 2)
 
