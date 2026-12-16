@@ -31,5 +31,7 @@ One line each day it runs: what happened, any case that did not follow the plan.
 - Sun 13 Dec: TK sent Customer-11 the same link (`?src=call`) again at about 18:45 and stayed on a call with her while she tried it. She booked at 18:49 without help and without questions: gel manicure 19:30 to 20:30, leave-by 22:00, fits (IE-F598D6, `finishes_before_deadline` true). Counts: 1 of 4.
 - Sun 13 Dec: AK called Customer-12 (TK with her) and sent the link (`?src=call`) on the call. She booked at 18:51 without help and without problems: gel removal + gel manicure 20:30 to 21:45, leave-by 22:30, fits (IE-0425CD, `finishes_before_deadline` true). Counts: 2 of 4.
 - Sun 13 Dec: AK called Customer-12's coworker (the referral from log 12, not interviewed yet; TK with her) and sent the link (`?src=call`) on the call. She booked at 18:53 without help and without questions: gel manicure 21:45 to 22:45, leave-by 23:00, fits (IE-FF7D9D, `finishes_before_deadline` true). Counts: 3 of 4.
+- Mon 14 and Tue 15 Dec: no bookings in the database.
+- Wed 16 Dec: GT called Customer-07 and sent the link on the call. She booked at 14:02: gel manicure 14:45 to 15:45, leave-by 17:00, fits (IE-E73420, `finishes_before_deadline` true). Counts: 4 of 4.
 
 ## Result (filled in when it ends, not before)
