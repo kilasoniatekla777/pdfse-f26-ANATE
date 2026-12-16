@@ -1,0 +1,34 @@
+12-month model: IERI (the salon pays monthly),,,,,,,,,,,,,
+"Fill in the yellow cells only. Everything else is a formula. Label every input: observed, decided or guessed.",,,,,,,,,,,,,
+Input,Value,Label,"If observed: how many, and when. If guessed: why this number",Worst value you could plausibly see,LTV to CAC if only this changes,,,,,,,,
+REACH: new people reached each month,4,decided,"Two of us visit one salon each, every other week. Done once so far (Salon-01, 15 Dec).",,,,,,,,,,
+"Cost to reach one person, GEL (hours x your hourly rate, plus cash, divided by people reached)",30,observed,"2 person-hours x 15 GEL for Salon-01, 15 Dec. One salon only.",60,0.73,,,,,,,,
+ACTIVATE: share of people reached who become active,0.5,guessed,Salon-01 showed interest but was not asked to start. No salon has started.,0.25,0.73,,,,,,,,
+PAY: share of active users who pay,0.25,guessed,No salon has been asked to pay.,0.1,0.58,,,,,,,,
+"PRICE: what one paying customer pays per month, GEL",50,decided,The price of one gel manicure on our own page. No salon has paid it.,,,,,,,,,,
+"Cost to serve one paying customer per month, GEL",15,guessed,About one hour of our time per salon per month at 15 GEL; hosting on free plans. Not measured.,30,0.83,,,,,,,,
+LEAVE: share of paying customers who leave each month,0.1,guessed,"Our product is weeks old. Nobody has paid, so nobody has left.",0.25,0.58,,,,,,,,
+One customer,,,,,,,,,,,,,
+"Margin per customer per month, GEL (price minus cost to serve)",35.0,,,,,,,,,,,,
+Average months a customer stays (1 divided by LEAVE),10.0,,,,,,,,,,,,
+"Lifetime value, GEL (margin x months)",350.0,,,,,,,,,,,,
+"Cost to get one paying customer, GEL (CAC)",240.0,,,,,,,,,,,,
+LTV to CAC,1.46,,,,,,,,,,,,
+Payback: months until a customer repays what they cost,6.86,,,,,,,,,,,,
+Kill assumption,,,,,,,,,,,,,
+The business fails if:,"Salons that like IERI, like Salon-01, will not pay 50 GEL a month (the PAY row at 10 percent, not 25).",,,,,,,,,,,,
+We will know by:,"The pricing test in 04-gtm/pricing-test.md, before Lab 11.",,,,,,,,,,,,
+Who finds out (initials):,GT,,,,,,,,,,,,
+Month,1,2,3,4,5,6,7,8,9,10,11,12,Year
+REACH: people reached,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,48.0
+ACTIVATE: new active users,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,24.0
+PAY: new paying customers,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,6.0
+Paying customers at the start of the month,0.0,0.5,0.95,1.35,1.72,2.05,2.34,2.61,2.85,3.06,3.26,3.43,
+LEAVE: customers who leave,0.0,0.05,0.1,0.14,0.17,0.2,0.23,0.26,0.28,0.31,0.33,0.34,2.41
+Paying customers at the end of the month,0.5,0.95,1.35,1.72,2.05,2.34,2.61,2.85,3.06,3.26,3.43,3.59,
+"PRICE: revenue, GEL",25.0,47.5,67.75,85.97,102.38,117.14,130.43,142.38,153.14,162.83,171.55,179.39,1385.47
+"Cost to serve, GEL",7.5,14.25,20.32,25.79,30.71,35.14,39.13,42.71,45.94,48.85,51.46,53.82,415.64
+"Spent on reaching people, GEL",120.0,120.0,120.0,120.0,120.0,120.0,120.0,120.0,120.0,120.0,120.0,120.0,1440.0
+"Net for the month, GEL",-102.5,-86.75,-72.58,-59.82,-48.34,-38.0,-28.7,-20.33,-12.8,-6.02,0.08,5.57,-470.17
+"Running total, GEL",-102.5,-189.25,-261.82,-321.64,-369.98,-407.98,-436.68,-457.01,-469.81,-475.83,-475.75,-470.17,
+"Reading it: the Running total row is cash plus your own hours at the rate you chose. If it never turns upward, find the input that would change that.",,,,,,,,,,,,,
